@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+// import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
   LockKeyhole,
   Eye,
@@ -17,6 +18,10 @@ import { api } from "../services/api.js";
 export default function ChangePasswordPage() {
   const { token, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+const dashboardPath = location.pathname.startsWith("/admin")
+  ? "/admin"
+  : "/dashboard";
 
   const [form, setForm] = useState({
     currentPassword: "",
@@ -124,7 +129,7 @@ export default function ChangePasswordPage() {
     <main className="min-h-screen bg-gray-50 px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-2xl">
         <Link
-          to="/dashboard"
+          to={dashboardPath}
           className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-gray-600 transition hover:text-green-700"
         >
           <ArrowLeft size={17} />

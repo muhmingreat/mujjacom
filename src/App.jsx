@@ -41,6 +41,10 @@ import AdminDueDiligenceDetails from "./pages/admin/AdminDueDiligenceDetails.jsx
 import EstatesPage from "./pages/EstatesPage.jsx";
 import EstateDetailsPage from "./pages/EstateDetailsPage.jsx";
 import AdminEditEstate from "./pages/admin/AdminEditEstate.jsx";
+import AdminEstateChart from "./pages/admin/AdminEstateChart.jsx";
+import EstateChartsPage from "./pages/EstateChartsPage.jsx";
+import AdminAnalytics from "./pages/admin/AdminAnalytics.jsx";
+import ConversationPage from "./pages/dashboard/ConversationPage.jsx";
 
 import {
   SellPropertyPage,
@@ -104,6 +108,10 @@ export default function App() {
         <Route path="/estates" element={<EstatesPage />} />
         <Route path="/estates/:slug" element={<EstateDetailsPage />} />
 
+        {/* Public Estate Charts */}
+        <Route path="/estate-charts" element={<EstateChartsPage />} />
+        <Route path="/estate-charts/:stage" element={<EstateChartsPage />} />
+
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/verify-email" element={<VerifyEmailPage />} />
@@ -142,8 +150,8 @@ export default function App() {
         <Route path="my-properties" element={<MyPropertiesPage />} />
         <Route path="due-diligence" element={<DueDiligencePage />} />
         <Route path="my-properties/:id/edit" element={<EditPropertyPage />} />
-        <Route path="my-properties" element={<MyPropertiesPage />} />
-
+       
+        <Route path="messages" element={<ConversationPage />} />
         <Route path="saved-properties" element={<SavedPropertiesPage />} />
 
         <Route path="applications" element={<MyApplicationsPage />} />
@@ -204,12 +212,16 @@ export default function App() {
           path="due-diligence/:caseId"
           element={<AdminDueDiligenceDetails />}
         />
+        <Route path="analytics" element={<AdminAnalytics />} />
+        <Route path="messages" element={<ConversationPage />} />
+        <Route path="estate-chart/:stage" element={<AdminEstateChart />} />
         <Route path="estates" element={<AdminEstates />} />
         <Route path="estates/:estateId/edit" element={<AdminEditEstate />} />
         <Route path="transactions" element={<AdminTransactions />} />
         <Route path="properties" element={<AdminProperties />} />
         <Route path="applications" element={<AdminApplications />} />
         <Route path="members" element={<AdminMembers />} />
+        <Route path="settings" element={<ChangePasswordPage />} />
       </Route>
     </Routes>
   );

@@ -15,7 +15,8 @@ import {
   LogOut,
   Home,
   ChevronRight,
-} from "lucide-react";
+  MessageCircle,} from "lucide-react";
+  
 import { useAuth } from "../context/AuthContext.jsx";
 import BrandMark from "./BrandMark.jsx";
 
@@ -31,6 +32,17 @@ const navigation = [
       },
     ],
   },
+
+  {
+  label: "COMMUNICATION",
+  items: [
+    {
+      name: "Messages",
+      path: "/dashboard/messages",
+      icon: MessageCircle,
+    },
+  ],
+},
   {
     label: "MY PROPERTY",
     items: [

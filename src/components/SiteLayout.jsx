@@ -8,9 +8,10 @@ import { useAuth } from "../context/AuthContext.jsx";
 const navItems = [
   ["Properties", "/properties"],
   ["Estates", "/estates"],
+  ["Estate Charts", "/estate-charts"],
   ["Sell with us", "/sell-property"],
   ["AI assistant", "/ai"],
-  ["About", "/about"]
+  ["About", "/about"],
 ];
 
 export default function SiteLayout() {
@@ -52,8 +53,8 @@ export default function SiteLayout() {
               </NavLink>
             ))}
 
-            {!loading && (
-              isAuthenticated ? (
+            {!loading &&
+              (isAuthenticated ? (
                 <>
                   <Link
                     className="nav-account"
@@ -93,8 +94,7 @@ export default function SiteLayout() {
                     <ArrowUpRight size={15} />
                   </Link>
                 </>
-              )
-            )}
+              ))}
           </nav>
         </div>
       </header>
@@ -116,8 +116,21 @@ export default function SiteLayout() {
           <div className="footer-links">
             <strong>Explore</strong>
             <Link to="/properties">Browse properties</Link>
+            <Link to="/estates">Explore estates</Link>
             <Link to="/sell-property">Sell your property</Link>
             <Link to="/ai">Amanah AI</Link>
+          </div>
+
+          <div className="footer-links">
+            <strong>Estate Charts</strong>
+            <Link to="/estate-charts">All estate charts</Link>
+            <Link to="/estate-charts/completed">
+              Completed estate chart
+            </Link>
+            <Link to="/estate-charts/foundation">
+              Foundation estate chart
+            </Link>
+            <Link to="/estate-charts/land">Land chart</Link>
           </div>
 
           <div className="footer-links">

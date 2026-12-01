@@ -1,6 +1,4 @@
-﻿import { CloudSnow } from "lucide-react";
-
-const API_BASE_URL = (
+﻿const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ||
   (import.meta.env.DEV
     ? "http://localhost:5000/api"
@@ -393,6 +391,18 @@ export const api = {
       body: JSON.stringify(data)
     }),
 
+    updateAdminEstatePlotAllocations: (estateId, stage, allocations, token) =>
+  request(
+    `/admin/estates/${encodeURIComponent(estateId)}/plot-allocations/${encodeURIComponent(stage)}`,
+    {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ allocations }),
+    }
+  ),
+
   publishAdminEstate: (estateId, token) =>
     request(`/admin/estates/${encodeURIComponent(estateId)}/publish`, {
       method: "PATCH",
@@ -490,6 +500,15 @@ export const api = {
       },
       body: JSON.stringify(data)
     }),
+
+    updateAdminMemberRole: (memberId, data, token) =>
+  request(`/admin/members/${encodeURIComponent(memberId)}/role`, {
+    method: "PATCH",
+    headers: {
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify(data)
+  }),
 
   getAdminMemberAuditHistory: (memberId, params = {}, token) => {
     const query = new URLSearchParams(
@@ -855,6 +874,201 @@ export const api = {
         headers: {
           Authorization: `Bearer ${token}`,
         },
+      }
+    ),
+
+    
+
+  // Upload images for an individual estate milestone.
+  uploadAdminEstateMilestoneImages: (estateId, milestoneId, files, token) => {
+    const formData = new FormData();
+
+    Array.from(files).forEach((file) => {
+      formData.append("images", file);
+    });
+
+    return request(
+      `/admin/estates/${encodeURIComponent(estateId)}/milestones/${encodeURIComponent(milestoneId)}/media/images`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: formData,
+      }
+    );
+  },
+
+  // Upload videos for an individual estate milestone.
+  uploadAdminEstateMilestoneVideos: (estateId, milestoneId, files, token) => {
+    const formData = new FormData();
+
+    Array.from(files).forEach((file) => {
+      formData.append("videos", file);
+    });
+
+    return request(
+      `/admin/estates/${encodeURIComponent(estateId)}/milestones/${encodeURIComponent(milestoneId)}/media/videos`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: formData,
+      }
+    );
+  },
+
+  // Delete an individual estate milestone media item.
+  deleteAdminEstateMilestoneMedia: (estateId, milestoneId, mediaId, token) =>
+    request(
+      `/admin/estates/${encodeURIComponent(estateId)}/milestones/${encodeURIComponent(milestoneId)}/media/${encodeURIComponent(mediaId)}`,
+      {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    ),
+
+    // Admin dashboard
+getAdminDashboardStats: (token) =>
+  request("/admin/dashboard/stats", {
+    headers: {
+      Authorization: `Bearer ${token}`
+    },
+    cache: "no-store"
+  }),
+
+  getAdminAnalytics: (token, filters = {}) => {
+  const query = new URLSearchParams(filters).toString();
+
+  return request(`/admin/analytics${query ? `?${query}` : ""}`, {
+    headers: {
+      Authorization: `Bearer ${token}`
+    },
+    cache: "no-store"
+  });
+},
+
+assignPropertyAgent: (propertyId, agentId, token) =>
+  request(`/admin/properties/${propertyId}/assignment`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ agentId })
+  }),
+
+revokePropertyAgent: (propertyId, token) =>
+  request(`/admin/properties/${propertyId}/assignment`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  }),
+
+assignEstateDeveloper: (estateId, developerId, token) =>
+  request(`/admin/estates/${estateId}/assignment`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ developerId })
+  }),
+
+revokeEstateDeveloper: (estateId, token) =>
+  request(`/admin/estates/${estateId}/assignment`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  }),
+    // Public property and estate enquiries
+  createPropertyEnquiry: (propertyId, data) =>
+    request(`/enquiries/property/${encodeURIComponent(propertyId)}`, {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+
+  createEstateEnquiry: (slug, data) =>
+    request(`/enquiries/estate/${encodeURIComponent(slug)}`, {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+
+      // =====================================================
+  // PRIVATE CONVERSATION AND MESSAGING
+  // =====================================================
+
+  getMyConversations: (token, filters = {}) => {
+    const query = new URLSearchParams(filters).toString();
+
+    return request(
+      `/conversations${query ? `?${query}` : ""}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        cache: "no-store",
+      }
+    );
+  },
+
+  createConversation: (data, token) =>
+    request("/conversations", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    }),
+
+  getConversationMessages: (conversationId, token, page = 1) =>
+    request(
+      `/conversations/${encodeURIComponent(conversationId)}/messages?page=${page}&limit=50`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        cache: "no-store",
+      }
+    ),
+
+  sendConversationMessage: (conversationId, message, token) =>
+    request(
+      `/conversations/${encodeURIComponent(conversationId)}/messages`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ message }),
+      }
+    ),
+
+  markConversationRead: (conversationId, token) =>
+    request(
+      `/conversations/${encodeURIComponent(conversationId)}/read`,
+      {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    ),
+
+  updateConversationStatus: (conversationId, status, token) =>
+    request(
+      `/conversations/${encodeURIComponent(conversationId)}/status`,
+      {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ status }),
       }
     ),
 

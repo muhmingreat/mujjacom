@@ -17,6 +17,9 @@ import {
   UserCircle,
   ArrowLeftRight,
   FileSearch,
+  Map,
+  BarChart3,
+  MessageCircle,
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext.jsx";
@@ -42,20 +45,26 @@ const navigation = [
         path: "/admin/properties",
         icon: Building2,
       },
+         {
+        name: "Due Diligence",
+        path: "/admin/due-diligence",
+        icon: FileSearch,
+      },
       {
         name: "Property reviews",
         path: "/admin/property-reviews",
         icon: ClipboardCheck,
       },
-      {
-        label: "Due Diligence",
-        path: "/admin/due-diligence",
-        icon: FileSearch,
-      },
+   
       {
         name: "Estate Showcase",
         path: "/admin/estates",
         icon: Building2,
+      },
+      {
+        name: "Estate Plot Charts",
+        path: "/admin/estate-chart/completed",
+        icon: Map,
       },
     ],
   },
@@ -89,6 +98,26 @@ const navigation = [
       },
     ],
   },
+  {
+    label: "INSIGHTS & REPORTING",
+    items: [
+      {
+        name: "Analytics",
+        path: "/admin/analytics",
+        icon: BarChart3,
+      },
+    ],
+  },
+  {
+  label: "COMMUNICATION",
+  items: [
+    {
+      name: "Messages",
+      path: "/admin/messages",
+      icon: MessageCircle,
+    },
+  ],
+},
 ];
 
 export default function AdminLayout() {
